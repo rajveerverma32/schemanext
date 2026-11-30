@@ -1,5 +1,15 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Authentication
+
+Authentication uses Auth.js with Google OAuth and username/email + password credentials. Google OAuth accounts are stored in MongoDB collections prefixed with `auth_`; password credentials use the existing `User` collection.
+
+1. Copy `.env.sample` to `.env.local`, set `MONGODB_URI`, and generate `AUTH_SECRET` with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Set `AUTH_TRUST_HOST=true` when running locally or behind a trusted reverse proxy.
+2. Create a Google OAuth client and set `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET`. Add `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI (use your production host for deployment).
+3. The Credentials provider checks the `User` collection and expects the stored `password` value to be a bcrypt hash. This repository does not yet include a registration endpoint to create those hashes.
+
+Auth.js handlers are available at `/api/auth/*`. Use the exported `auth()` function from `auth.ts` in server components or route handlers when checking a session.
+
 ## Getting Started
 
 First, run the development server:

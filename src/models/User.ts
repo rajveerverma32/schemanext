@@ -37,5 +37,6 @@ const UserSchema = new Schema<User>({
     messages: { type: [messageSchema], required: true }
 })
 const userModel =( mongoose.models.User as mongoose.Model<User>) || mongoose.model<User>("User", UserSchema);
+
 export default userModel;
 
